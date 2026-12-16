@@ -218,6 +218,8 @@ def check(root: Path, previous: Optional[Path] = None, *, probe: bool = True) ->
             )
 
     files = [root / f for f in REQUIRED_FILES]
+    if (root / "icon.svg").is_file():
+        files.append(root / "icon.svg")
     files += [root / f for f in OPTIONAL_FILES if (root / f).is_file()]
     files += sorted(
         p
